@@ -1,0 +1,68 @@
+<Window x:Class="HapticScope.Replay" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:HapticScope"
+    Title="DualSense 触觉回放  ·  HapticReplay" Width="830" Height="625" MinWidth="720" MinHeight="565" WindowStartupLocation="CenterScreen"
+    Background="#F1F4F6" Foreground="#152F3C" FontFamily="Microsoft YaHei UI" FontSize="14" PreviewKeyDown="OnKey">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="#1A4155"/><Setter Property="Background" Value="#DFE8ED"/><Setter Property="Padding" Value="15,8"/>
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border Name="Body" CornerRadius="7" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Body" Property="Opacity" Value=".82"/></Trigger>
+            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Body" Property="Opacity" Value=".66"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Body" Property="Opacity" Value=".45"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+  </Window.Resources>
+  <Grid Margin="24,17,24,15">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <DockPanel Margin="0,0,0,15">
+      <Button DockPanel.Dock="Right" Name="Browse" Content="打开 WAV" Click="SelectFile"/>
+      <TextBlock FontSize="23" FontWeight="Bold" VerticalAlignment="Center" Text="触觉回放"/>
+      <TextBlock VerticalAlignment="Center" FontSize="13" Foreground="#607683" FontWeight="SemiBold" Margin="14,4,0,0" Text="HAPTIC REPLAY    /    DUALSENSE"/>
+    </DockPanel>
+    <DockPanel Grid.Row="1" Margin="0,0,0,12" Height="37">
+      <Button Name="Refresh" DockPanel.Dock="Right" Content="刷新" Margin="10,0,0,0" Click="RefreshClicked"/>
+      <TextBlock VerticalAlignment="Center" Margin="0,0,12,0" Text="输出"/>
+      <ComboBox Name="Devices" VerticalContentAlignment="Center" Padding="8,5" SelectionChanged="Changed"/>
+    </DockPanel>
+    <Border Grid.Row="2" Background="#102B37" Padding="18,13,18,10" CornerRadius="11">
+      <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <DockPanel Margin="0,0,0,6">
+          <TextBlock DockPanel.Dock="Right" Name="Time" FontFamily="Consolas" FontSize="16" Foreground="#EBF9F6" VerticalAlignment="Center"/>
+          <TextBlock Name="FileName" Foreground="White" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+        </DockPanel>
+        <Grid Grid.Row="1" Margin="0,0,0,3">
+          <local:Trace x:Name="Overview"/>
+          <Grid Margin="37,1,20,20" ClipToBounds="True" Name="Track">
+            <Border Background="#EBF9F6" Width="2" HorizontalAlignment="Left" IsHitTestVisible="False"><Border.RenderTransform><TranslateTransform x:Name="Marker"/></Border.RenderTransform></Border>
+          </Grid>
+        </Grid>
+        <DockPanel Grid.Row="2">
+          <TextBlock DockPanel.Dock="Right" Foreground="#BED0D8" FontSize="12" Text="原始波形   /   48 kHz   ·   32 位浮点"/>
+          <TextBlock Name="Codec" Foreground="#BED0D8" FontSize="12" Text="等待连接"/>
+        </DockPanel>
+      </Grid>
+    </Border>
+    <DockPanel Grid.Row="3" Margin="0,17,0,16">
+      <TextBlock VerticalAlignment="Center" Text="回放强度" FontWeight="SemiBold"/>
+      <Button DockPanel.Dock="Right" Content="恢复 65%" Name="Reset" Click="GainReset" Padding="10,5" Margin="12,0,0,0"/>
+      <TextBlock DockPanel.Dock="Right" Text="{Binding Value,ElementName=Gain,StringFormat={}{0:0}%}" Width="59" FontFamily="Consolas" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" TextAlignment="Right"/>
+      <Slider Name="Gain" Minimum="5" Maximum="100" Value="65" Margin="18,0,0,0" TickFrequency="5" VerticalAlignment="Center" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True"/>
+    </DockPanel>
+    <Grid Grid.Row="4">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="140"/></Grid.ColumnDefinitions>
+      <Button Name="Play" Background="#006E65" Foreground="White" FontWeight="SemiBold" FontSize="16" Content="播放一次" Padding="14,12" Click="PlayClicked" IsEnabled="False"/>
+      <Button Name="Stop" Grid.Column="1" Content="停止   Esc" FontWeight="SemiBold" Margin="10,0,0,0" Click="StopClicked" IsEnabled="False"/>
+    </Grid>
+    <StackPanel Grid.Row="5" Margin="0,10,0,0">
+      <TextBlock Name="Status" Text="正在检测手柄…" Foreground="#234958" TextWrapping="Wrap" FontWeight="SemiBold"/>
+      <TextBlock Name="Help" Text="空格播放或停止。切换连接方式后自动检测，保持同一强度再试一次。" Foreground="#58717E" Margin="0,5,0,0" FontSize="12" TextWrapping="Wrap"/>
+    </StackPanel>
+  </Grid>
+</Window>
+

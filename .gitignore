@@ -1,0 +1,21 @@
+# Only source and distribution files are eligible for the shared history.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/Export-Wave.ps1
+!/src/
+!/replay/
+/src/*
+/replay/*
+!/src/*.cs
+!/src/*.xaml
+!/src/*.csproj
+!/src/app.manifest
+!/replay/*.cs
+!/replay/*.xaml
+!/replay/*.csproj
+*.user
+*.g.cs
+*.g.i.cs
+!/LICENSE
